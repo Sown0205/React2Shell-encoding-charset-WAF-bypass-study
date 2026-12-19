@@ -1,0 +1,67 @@
+<svg width="100%" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>UTF-16LE vs UTF-16BE byte order comparison for the underscore character</title>
+<desc>UTF-16LE stores character byte first then null (5F 00), decoded by Busboy native ucs2Slice for successful RCE. UTF-16BE stores null first then character byte (00 5F), decoded by TextDecoder fallback which breaks the RCE chain.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .arr { stroke: #878787; stroke-width: 1.5; }
+  .gray { fill: #EFEFEF; stroke: #5E5E5E; }
+  .green { fill: #EAF3DE; stroke: #3B6D11; }
+  .coral { fill: #FAECE7; stroke: #993C1D; }
+  .teal { fill: #E1F5EE; stroke: #0F6E56; }
+</style>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#878787" stroke-width="1.5"/>
+  </marker>
+</defs>
+
+<text class="th" x="340" y="30" text-anchor="middle">UTF-16LE vs UTF-16BE: same bypass, different outcome</text>
+
+<rect class="gray" x="260" y="50" width="160" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="72" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">Character: _ (0x5F)</text>
+
+<line x1="290" y1="94" x2="170" y2="130" class="arr" marker-end="url(#arrow)"/>
+<line x1="390" y1="94" x2="510" y2="130" class="arr" marker-end="url(#arrow)"/>
+
+<!-- UTF-16LE side -->
+<rect class="green" x="40" y="132" width="260" height="80" rx="12" stroke-width="0.5"/>
+<text class="th" x="170" y="155" text-anchor="middle" dominant-baseline="central" fill="#27500A">UTF-16LE</text>
+
+<rect class="teal" x="80" y="168" width="60" height="32" rx="6" stroke-width="0.5"/>
+<text class="th" x="110" y="184" text-anchor="middle" dominant-baseline="central" fill="#085041" style="font-family: monospace">5F</text>
+
+<rect class="gray" x="160" y="168" width="60" height="32" rx="6" stroke-width="0.5"/>
+<text class="th" x="190" y="184" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C" style="font-family: monospace">00</text>
+
+<text class="ts" x="110" y="215" text-anchor="middle">char first</text>
+<text class="ts" x="190" y="215" text-anchor="middle">null second</text>
+
+<!-- UTF-16BE side -->
+<rect class="coral" x="380" y="132" width="260" height="80" rx="12" stroke-width="0.5"/>
+<text class="th" x="510" y="155" text-anchor="middle" dominant-baseline="central" fill="#712B13">UTF-16BE</text>
+
+<rect class="gray" x="420" y="168" width="60" height="32" rx="6" stroke-width="0.5"/>
+<text class="th" x="450" y="184" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C" style="font-family: monospace">00</text>
+
+<rect class="teal" x="500" y="168" width="60" height="32" rx="6" stroke-width="0.5"/>
+<text class="th" x="530" y="184" text-anchor="middle" dominant-baseline="central" fill="#085041" style="font-family: monospace">5F</text>
+
+<text class="ts" x="450" y="215" text-anchor="middle">null first</text>
+<text class="ts" x="530" y="215" text-anchor="middle">char second</text>
+
+<!-- Busboy decoder labels -->
+<line x1="170" y1="212" x2="170" y2="245" class="arr" marker-end="url(#arrow)"/>
+<rect class="green" x="70" y="247" width="200" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="170" y="265" text-anchor="middle" dominant-baseline="central" fill="#27500A">Busboy: ucs2Slice</text>
+<text class="ts" x="170" y="285" text-anchor="middle" dominant-baseline="central" fill="#3B6D11">Native V8 — RCE works</text>
+
+<line x1="510" y1="212" x2="510" y2="245" class="arr" marker-end="url(#arrow)"/>
+<rect class="coral" x="410" y="247" width="200" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="510" y="265" text-anchor="middle" dominant-baseline="central" fill="#712B13">Busboy: TextDecoder</text>
+<text class="ts" x="510" y="285" text-anchor="middle" dominant-baseline="central" fill="#993C1D">Fallback — RCE fails</text>
+
+</svg>

@@ -1,0 +1,57 @@
+services:
+
+  # ── Layer 1: WAF (ModSecurity + OWASP CRS) ─────────────────────────────────
+  waf:
+    image: owasp/modsecurity-crs:4.25.2-nginx-alpine-lts
+    ports:
+      - "80:8080"    # host 80  → container 8080 (nginx HTTP, no SSL redirect)
+      - "443:8443"   # host 443 → container 8443 (nginx HTTPS, self-signed)
+    environment:
+      BACKEND: "http://proxy:8080"
+      # CRS paranoia level — mirrors AWS WAF managed rule sensitivity:
+      #   1 = default (AWS WAF baseline)
+      #   2 = adds prototype-pollution pattern rules
+      #   3 = strict
+      #   4 = maximum (high false-positive rate)
+      PARANOIA: 1
+      BLOCKING_PARANOIA: 1
+      ANOMALY_INBOUND: 5
+      ANOMALY_OUTBOUND: 4
+      PROXY: 1
+    volumes:
+      # Disables three CRS rules absent from AWS WAF's managed rule set,
+      # making bypass behaviour match the real-world attack target.
+      # See waf/exclusions.conf for per-rule rationale.
+      - ./waf/exclusions.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+    networks:
+      - frontend
+      - internal
+    depends_on:
+      - proxy
+
+  # ── Layer 2: nginx reverse proxy ───────────────────────────────────────────
+  proxy:
+    image: nginx:1.24-alpine
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - internal
+    depends_on:
+      - nextjs
+
+  # ── Layer 3: vulnerable Next.js (CVE-2025-55182) ───────────────────────────
+  nextjs:
+    build:
+      context: ./test-server
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    networks:
+      - internal
+    expose:
+      - "3000"
+
+networks:
+  frontend:
+  internal:
+    internal: true   # proxy and nextjs are unreachable from host directly

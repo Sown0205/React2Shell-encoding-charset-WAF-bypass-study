@@ -1,0 +1,78 @@
+<svg width="100%" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Attack overview: UTF-8 payload blocked by WAF vs UTF-16LE payload bypassing WAF to achieve RCE</title>
+<desc>Two parallel paths from attacker to target. The UTF-8 path is blocked at the WAF. The UTF-16LE path passes through the WAF and reaches the vulnerable Next.js application, achieving remote code execution.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .t { font-size: 14px; fill: #1a1a1a; }
+  .arr { stroke: #878787; stroke-width: 1.5; }
+  .blocked { fill: #FCEBEB; stroke: #A32D2D; }
+  .blocked-text { fill: #791F1F; }
+  .bypass { fill: #EAF3DE; stroke: #3B6D11; }
+  .bypass-text { fill: #27500A; }
+  .neutral { fill: #EFEFEF; stroke: #5E5E5E; }
+  .neutral-text { fill: #2C2C2C; }
+  .waf { fill: #EEEDFE; stroke: #534AB7; }
+  .waf-text { fill: #3C3489; }
+  .app { fill: #E1F5EE; stroke: #0F6E56; }
+  .app-text { fill: #085041; }
+  marker { fill: #878787; }
+</style>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#878787" stroke-width="1.5"/>
+  </marker>
+</defs>
+
+<text class="th" x="340" y="30" text-anchor="middle">Charset encoding WAF bypass — attack overview</text>
+
+<rect class="neutral" x="40" y="60" width="120" height="44" rx="8" stroke-width="0.5"/>
+<text class="th neutral-text" x="100" y="82" text-anchor="middle" dominant-baseline="central">Attacker</text>
+
+<rect class="waf" x="230" y="60" width="140" height="44" rx="8" stroke-width="0.5"/>
+<text class="th waf-text" x="300" y="82" text-anchor="middle" dominant-baseline="central">WAF</text>
+
+<rect class="app" x="440" y="60" width="140" height="44" rx="8" stroke-width="0.5"/>
+<text class="th app-text" x="510" y="82" text-anchor="middle" dominant-baseline="central">Next.js 16.0.6</text>
+
+<line x1="160" y1="82" x2="228" y2="82" class="arr" marker-end="url(#arrow)"/>
+<line x1="370" y1="82" x2="438" y2="82" class="arr" marker-end="url(#arrow)"/>
+
+<!-- PATH 1: UTF-8 blocked -->
+<text class="th" x="40" y="150">Path 1: UTF-8 payload</text>
+
+<rect class="neutral" x="40" y="165" width="170" height="56" rx="8" stroke-width="0.5"/>
+<text class="th neutral-text" x="125" y="183" text-anchor="middle" dominant-baseline="central">__proto__</text>
+<text class="ts" x="125" y="203" text-anchor="middle" dominant-baseline="central" style="font-family: monospace; font-size: 10px">5f 5f 70 72 6f 74 6f 5f 5f</text>
+
+<line x1="210" y1="193" x2="248" y2="193" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="blocked" x="250" y="165" width="150" height="56" rx="8" stroke-width="0.5"/>
+<text class="th blocked-text" x="325" y="183" text-anchor="middle" dominant-baseline="central">WAF: blocked</text>
+<text class="ts blocked-text" x="325" y="203" text-anchor="middle" dominant-baseline="central">10 rules, score 50</text>
+
+<text class="ts" x="420" y="193" dominant-baseline="central" fill="#A32D2D">HTTP 403</text>
+
+<!-- PATH 2: UTF-16LE bypass -->
+<text class="th" x="40" y="260">Path 2: UTF-16LE payload</text>
+
+<rect class="neutral" x="40" y="275" width="170" height="56" rx="8" stroke-width="0.5"/>
+<text class="th neutral-text" x="125" y="293" text-anchor="middle" dominant-baseline="central">__proto__</text>
+<text class="ts" x="125" y="313" text-anchor="middle" dominant-baseline="central" style="font-family: monospace; font-size: 10px">5f 00 5f 00 70 00 72 00...</text>
+
+<line x1="210" y1="303" x2="248" y2="303" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="bypass" x="250" y="275" width="150" height="56" rx="8" stroke-width="0.5"/>
+<text class="th bypass-text" x="325" y="293" text-anchor="middle" dominant-baseline="central">WAF: passed</text>
+<text class="ts bypass-text" x="325" y="313" text-anchor="middle" dominant-baseline="central">0 rules, score 0</text>
+
+<line x1="400" y1="303" x2="458" y2="303" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="blocked" x="460" y="275" width="150" height="56" rx="8" stroke-width="0.5"/>
+<text class="th blocked-text" x="535" y="293" text-anchor="middle" dominant-baseline="central">RCE</text>
+<text class="ts blocked-text" x="535" y="313" text-anchor="middle" dominant-baseline="central">uid=0(root)</text>
+
+</svg>

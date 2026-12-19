@@ -1,0 +1,58 @@
+<svg width="100%" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Quadrant chart positioning this research versus WAFFLED and Hacktron</title>
+<desc>X-axis is bypass type from structural mutations to content-encoding. Y-axis is analysis depth from single-encoding to multi-encoding systematic. WAFFLED is at structural-multi, Hacktron at mixed-single, and this work fills the content-encoding-systematic quadrant.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .blue { fill: #E6F1FB; stroke: #185FA5; }
+  .coral { fill: #FAECE7; stroke: #993C1D; }
+  .green { fill: #EAF3DE; stroke: #3B6D11; }
+</style>
+
+<text class="th" x="380" y="28" text-anchor="middle">Research positioning: bypass type vs analysis depth</text>
+
+<!-- Axes -->
+<line x1="120" y1="380" x2="700" y2="380" stroke="#878787" stroke-width="1"/>
+<line x1="120" y1="380" x2="120" y2="60" stroke="#878787" stroke-width="1"/>
+
+<text class="ts" x="410" y="420" text-anchor="middle">Bypass type</text>
+<text class="ts" x="200" y="405">Structural</text>
+<text class="ts" x="580" y="405">Content-encoding</text>
+
+<text class="ts" x="108" y="360" text-anchor="end">Single</text>
+<text class="ts" x="108" y="100" text-anchor="end">Systematic</text>
+
+<line x1="410" y1="60" x2="410" y2="380" stroke="#d1d1d1" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="120" y1="220" x2="700" y2="220" stroke="#d1d1d1" stroke-width="0.5" stroke-dasharray="4 3"/>
+
+<!-- WAFFLED -->
+<circle class="blue" cx="230" cy="120" r="40" stroke-width="0.5"/>
+<text class="th" x="230" y="116" text-anchor="middle" dominant-baseline="central" fill="#0C447C">WAFFLED</text>
+<text class="ts" x="230" y="134" text-anchor="middle" dominant-baseline="central" fill="#185FA5">[1]</text>
+
+<text class="ts" x="290" y="90" fill="#878787">1,207 bypasses</text>
+<text class="ts" x="290" y="106" fill="#878787">5 WAFs, structural</text>
+
+<!-- WAFManis -->
+<circle class="blue" cx="220" cy="195" r="28" stroke-width="0.5"/>
+<text class="ts" x="220" y="195" text-anchor="middle" dominant-baseline="central" fill="#0C447C">WAFManis [3]</text>
+
+<!-- Hacktron -->
+<circle class="coral" cx="460" cy="310" r="35" stroke-width="0.5"/>
+<text class="th" x="460" y="306" text-anchor="middle" dominant-baseline="central" fill="#712B13">Hacktron</text>
+<text class="ts" x="460" y="324" text-anchor="middle" dominant-baseline="central" fill="#993C1D">[2]</text>
+
+<text class="ts" x="510" y="290" fill="#878787">$170k bounties</text>
+<text class="ts" x="510" y="306" fill="#878787">1 WAF, UTF-16LE</text>
+
+<!-- This work -->
+<circle class="green" cx="580" cy="120" r="50" stroke-width="1"/>
+<text class="th" x="580" y="116" text-anchor="middle" dominant-baseline="central" fill="#27500A">This work</text>
+<text class="ts" x="580" y="134" text-anchor="middle" dominant-baseline="central" fill="#3B6D11">8 encodings</text>
+
+<text class="ts" x="580" y="182" text-anchor="middle" fill="#878787">CRS rule analysis</text>
+<text class="ts" x="580" y="198" text-anchor="middle" fill="#878787">Partial failures explained</text>
+
+</svg>

@@ -1,0 +1,64 @@
+<svg width="100%" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Three-class bypass taxonomy based on encoding behavior</title>
+<desc>Class 1 null-byte interleaving includes UTF-16LE (full chain) and UTF-16BE (WAF bypass only). Class 2 content transformation is Base64, caught by CRS decode transforms. Class 3 ASCII-transparent includes Latin1 and CJK encodings, all blocked.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .green { fill: #EAF3DE; stroke: #3B6D11; }
+  .amber { fill: #FAEEDA; stroke: #854F0B; }
+  .red { fill: #FCEBEB; stroke: #A32D2D; }
+  .coral { fill: #FAECE7; stroke: #993C1D; }
+</style>
+
+<text class="th" x="340" y="30" text-anchor="middle">Encoding bypass classification</text>
+
+<!-- Class 1 -->
+<rect class="green" x="30" y="55" width="210" height="130" rx="12" stroke-width="0.5"/>
+<text class="th" x="135" y="80" text-anchor="middle" dominant-baseline="central" fill="#27500A">Class 1</text>
+<text class="ts" x="135" y="98" text-anchor="middle" dominant-baseline="central" fill="#3B6D11">Null-byte interleaving</text>
+
+<rect class="green" x="45" y="110" width="180" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="135" y="125" text-anchor="middle" dominant-baseline="central" fill="#27500A">UTF-16LE — full RCE</text>
+
+<rect class="coral" x="45" y="148" width="180" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="135" y="163" text-anchor="middle" dominant-baseline="central" fill="#712B13">UTF-16BE — partial</text>
+
+<!-- Class 2 -->
+<rect class="amber" x="255" y="55" width="210" height="130" rx="12" stroke-width="0.5"/>
+<text class="th" x="360" y="80" text-anchor="middle" dominant-baseline="central" fill="#633806">Class 2</text>
+<text class="ts" x="360" y="98" text-anchor="middle" dominant-baseline="central" fill="#854F0B">Content transformation</text>
+
+<rect class="amber" x="270" y="110" width="180" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="360" y="125" text-anchor="middle" dominant-baseline="central" fill="#633806">Base64 — CRS catches</text>
+
+<text class="ts" x="360" y="163" text-anchor="middle" fill="#854F0B">Cloud WAFs would miss</text>
+
+<!-- Class 3 -->
+<rect class="red" x="480" y="55" width="210" height="130" rx="12" stroke-width="0.5"/>
+<text class="th" x="585" y="80" text-anchor="middle" dominant-baseline="central" fill="#791F1F">Class 3</text>
+<text class="ts" x="585" y="98" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">ASCII-transparent</text>
+
+<rect class="red" x="495" y="110" width="180" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="585" y="125" text-anchor="middle" dominant-baseline="central" fill="#791F1F">Latin1, Shift_JIS</text>
+
+<rect class="red" x="495" y="148" width="180" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="585" y="163" text-anchor="middle" dominant-baseline="central" fill="#791F1F">ISO-2022-JP, GB18030</text>
+
+<!-- Key insights -->
+<text class="th" x="340" y="215" text-anchor="middle">Key insight</text>
+
+<rect class="green" x="30" y="230" width="210" height="44" rx="8" stroke-width="0.5"/>
+<text class="ts" x="135" y="252" text-anchor="middle" dominant-baseline="central" fill="#27500A">Viable bypass class</text>
+
+<rect class="amber" x="255" y="230" width="210" height="44" rx="8" stroke-width="0.5"/>
+<text class="ts" x="360" y="252" text-anchor="middle" dominant-baseline="central" fill="#633806">CRS defense-in-depth</text>
+
+<rect class="red" x="480" y="230" width="210" height="44" rx="8" stroke-width="0.5"/>
+<text class="ts" x="585" y="252" text-anchor="middle" dominant-baseline="central" fill="#791F1F">Not viable on any WAF</text>
+
+<text class="ts" x="340" y="300" text-anchor="middle">Only encodings that produce multi-byte sequences with null bytes can bypass WAF regex</text>
+<text class="ts" x="340" y="318" text-anchor="middle">Only UTF-16LE has native Busboy support (ucs2Slice) for successful RCE</text>
+
+</svg>

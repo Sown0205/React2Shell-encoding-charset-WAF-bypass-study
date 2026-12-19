@@ -1,0 +1,74 @@
+<svg width="100%" viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>React Flight deserialization chain from HTTP request to RCE output exfiltration</title>
+<desc>Step-by-step chain: multipart body parsed by Busboy with charset decoding, then decodeReply processes Flight protocol. Field 0 contains prototype pollution gadget, Field 1 triggers lazy reference. getOutlinedModel fires prototype pollution via __proto__, injecting code into _prefix. execSync runs OS command, throws as NEXT_REDIRECT error, digest exfiltrated in Flight error chunk.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .arr { stroke: #878787; stroke-width: 1.5; }
+  .gray { fill: #EFEFEF; stroke: #5E5E5E; }
+  .purple { fill: #EEEDFE; stroke: #534AB7; }
+  .teal { fill: #E1F5EE; stroke: #0F6E56; }
+  .red { fill: #FCEBEB; stroke: #A32D2D; }
+  .coral { fill: #FAECE7; stroke: #993C1D; }
+</style>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#878787" stroke-width="1.5"/>
+  </marker>
+</defs>
+
+<text class="th" x="340" y="28" text-anchor="middle">React Flight deserialization → RCE chain</text>
+
+<rect class="gray" x="40" y="50" width="140" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="110" y="68" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">HTTP POST</text>
+<text class="ts" x="110" y="88" text-anchor="middle" dominant-baseline="central">Next-Action header</text>
+
+<line x1="180" y1="78" x2="218" y2="78" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="purple" x="220" y="50" width="140" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="290" y="68" text-anchor="middle" dominant-baseline="central" fill="#3C3489">Busboy parse</text>
+<text class="ts" x="290" y="88" text-anchor="middle" dominant-baseline="central" fill="#534AB7">charset=utf16le</text>
+
+<line x1="360" y1="78" x2="398" y2="78" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="purple" x="400" y="50" width="140" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="470" y="68" text-anchor="middle" dominant-baseline="central" fill="#3C3489">decodeReply()</text>
+<text class="ts" x="470" y="88" text-anchor="middle" dominant-baseline="central" fill="#534AB7">Flight protocol</text>
+
+<line x1="470" y1="106" x2="470" y2="140" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="teal" x="200" y="142" width="200" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="300" y="160" text-anchor="middle" dominant-baseline="central" fill="#085041">Field "0": JSON gadget</text>
+<text class="ts" x="300" y="180" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">__proto__ pollution</text>
+
+<rect class="teal" x="420" y="142" width="200" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="510" y="160" text-anchor="middle" dominant-baseline="central" fill="#085041">Field "1": "$@0"</text>
+<text class="ts" x="510" y="180" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">Lazy ref → chunk 0</text>
+
+<line x1="510" y1="198" x2="510" y2="232" class="arr" marker-end="url(#arrow)"/>
+<path d="M300 198 L300 230 L430 230 L430 248" fill="none" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="red" x="360" y="234" width="230" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="475" y="252" text-anchor="middle" dominant-baseline="central" fill="#791F1F">getOutlinedModel()</text>
+<text class="ts" x="475" y="272" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">Missing hasOwnProperty</text>
+
+<line x1="475" y1="290" x2="475" y2="318" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="red" x="310" y="320" width="320" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="470" y="342" text-anchor="middle" dominant-baseline="central" fill="#791F1F" style="font-family: monospace; font-size: 12px">__proto__._prefix = execSync(...)</text>
+
+<line x1="470" y1="364" x2="470" y2="392" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="coral" x="250" y="394" width="390" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="445" y="410" text-anchor="middle" dominant-baseline="central" fill="#712B13">NEXT_REDIRECT error</text>
+<text class="ts" x="445" y="426" text-anchor="middle" dominant-baseline="central" fill="#993C1D" style="font-family: monospace; font-size: 10px">1:E{"digest":"uid=0(root)..."}</text>
+
+<text class="ts" x="40" y="170" fill="#878787">CVE-2025-55182</text>
+<text class="ts" x="40" y="265" fill="#878787">Root cause</text>
+<text class="ts" x="40" y="342" fill="#878787">RCE payload</text>
+<text class="ts" x="40" y="416" fill="#878787">Exfiltration</text>
+
+</svg>

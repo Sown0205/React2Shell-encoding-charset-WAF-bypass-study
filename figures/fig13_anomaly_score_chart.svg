@@ -1,0 +1,89 @@
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <style>
+    .axis-label { font-size: 11px; fill: #666; }
+    .axis-title { font-size: 12px; fill: #666; }
+    .bar-label { font-size: 11px; fill: #444; font-weight: 500; }
+    .threshold { stroke: #333; stroke-width: 1; stroke-dasharray: 6,4; }
+    .threshold-label { font-size: 10px; fill: #333; font-style: italic; }
+    .legend-text { font-size: 11px; fill: #666; }
+    .note { font-size: 11px; fill: #878787; }
+    .grid { stroke: #e7e7e7; stroke-width: 1; }
+    .score-label { font-size: 11px; fill: #fff; font-weight: 600; }
+    .score-label-dark { font-size: 11px; fill: #444; font-weight: 600; }
+  </style>
+
+  <!-- Legend -->
+  <rect x="20" y="12" width="10" height="10" rx="2" fill="#ec4647"/>
+  <text x="34" y="21" class="legend-text">Blocked (content rules)</text>
+  <rect x="210" y="12" width="10" height="10" rx="2" fill="#f47230"/>
+  <text x="224" y="21" class="legend-text">Blocked (decode transform)</text>
+  <rect x="420" y="12" width="10" height="10" rx="2" fill="#0aac23"/>
+  <text x="434" y="21" class="legend-text">Bypass (score 0)</text>
+
+  <!-- Y-axis title -->
+  <text x="12" y="210" class="axis-title" transform="rotate(-90, 12, 210)" text-anchor="middle">Anomaly score</text>
+
+  <!-- Y-axis labels and grid -->
+  <text x="45" y="55" class="axis-label" text-anchor="end">50</text>
+  <line x1="50" y1="52" x2="690" y2="52" class="grid"/>
+  <text x="45" y="110" class="axis-label" text-anchor="end">40</text>
+  <line x1="50" y1="107" x2="690" y2="107" class="grid"/>
+  <text x="45" y="165" class="axis-label" text-anchor="end">30</text>
+  <line x1="50" y1="162" x2="690" y2="162" class="grid"/>
+  <text x="45" y="220" class="axis-label" text-anchor="end">20</text>
+  <line x1="50" y1="217" x2="690" y2="217" class="grid"/>
+  <text x="45" y="275" class="axis-label" text-anchor="end">10</text>
+  <line x1="50" y1="272" x2="690" y2="272" class="grid"/>
+  <text x="45" y="330" class="axis-label" text-anchor="end">0</text>
+  <line x1="50" y1="327" x2="690" y2="327" class="grid"/>
+
+  <!-- Threshold line at score 5 -->
+  <line x1="50" y1="299.5" x2="690" y2="299.5" class="threshold"/>
+  <text x="694" y="303" class="threshold-label">threshold = 5</text>
+
+  <!-- Bars (bar width=50, gap between centers ~80) -->
+  <!-- UTF-8: score 50 -->
+  <rect x="70" y="52" width="50" height="275" rx="4" fill="#ec4647"/>
+  <text x="95" y="72" class="score-label" text-anchor="middle">50</text>
+
+  <!-- Latin1: score 5 -->
+  <rect x="150" y="299.5" width="50" height="27.5" rx="4" fill="#ec4647"/>
+  <text x="175" y="296" class="bar-label" text-anchor="middle">5</text>
+
+  <!-- UTF-16LE: score 0 -->
+  <rect x="230" y="324" width="50" height="3" rx="1" fill="#0aac23"/>
+  <text x="255" y="320" class="score-label-dark" text-anchor="middle">0</text>
+
+  <!-- Base64: score 15 -->
+  <rect x="310" y="244.5" width="50" height="82.5" rx="4" fill="#f47230"/>
+  <text x="335" y="264" class="score-label" text-anchor="middle">15</text>
+
+  <!-- UTF-16BE: score 0 -->
+  <rect x="390" y="324" width="50" height="3" rx="1" fill="#0aac23"/>
+  <text x="415" y="320" class="score-label-dark" text-anchor="middle">0</text>
+
+  <!-- Shift_JIS: score 5 -->
+  <rect x="470" y="299.5" width="50" height="27.5" rx="4" fill="#ec4647"/>
+  <text x="495" y="296" class="bar-label" text-anchor="middle">5</text>
+
+  <!-- ISO-2022-JP: score 5 -->
+  <rect x="550" y="299.5" width="50" height="27.5" rx="4" fill="#ec4647"/>
+  <text x="575" y="296" class="bar-label" text-anchor="middle">5</text>
+
+  <!-- GB18030: score 5 -->
+  <rect x="630" y="299.5" width="50" height="27.5" rx="4" fill="#ec4647"/>
+  <text x="655" y="296" class="bar-label" text-anchor="middle">5</text>
+
+  <!-- X-axis labels -->
+  <text x="95" y="348" class="axis-label" text-anchor="middle">UTF-8</text>
+  <text x="175" y="348" class="axis-label" text-anchor="middle">Latin1</text>
+  <text x="255" y="348" class="axis-label" text-anchor="middle">UTF-16LE</text>
+  <text x="335" y="348" class="axis-label" text-anchor="middle">Base64</text>
+  <text x="415" y="348" class="axis-label" text-anchor="middle">UTF-16BE</text>
+  <text x="495" y="348" class="axis-label" text-anchor="middle">Shift_JIS</text>
+  <text x="575" y="348" class="axis-label" text-anchor="middle" font-size="10">ISO-2022-JP</text>
+  <text x="655" y="348" class="axis-label" text-anchor="middle">GB18030</text>
+
+  <!-- Note -->
+  <text x="20" y="380" class="note">Blocking threshold: 5. Latin1/CJK scores shown as 5 (blocked by charset rules before content matching).</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg width="100%" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Lab network topology showing Kali attacker, Docker host with WAF and Next.js containers</title>
+<desc>Kali VM connects to Docker host port 80. Inside Docker, ModSecurity CRS WAF forwards to Next.js on an internal-only network. Port 3000 is not exposed to the host.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .arr { stroke: #878787; stroke-width: 1.5; }
+  .coral { fill: #FAECE7; stroke: #993C1D; }
+  .purple { fill: #EEEDFE; stroke: #534AB7; }
+  .teal { fill: #E1F5EE; stroke: #0F6E56; }
+</style>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#878787" stroke-width="1.5"/>
+  </marker>
+</defs>
+
+<text class="th" x="340" y="30" text-anchor="middle">Lab network topology</text>
+
+<rect class="coral" x="40" y="130" width="120" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="100" y="148" text-anchor="middle" dominant-baseline="central" fill="#712B13">Kali VM</text>
+<text class="ts" x="100" y="168" text-anchor="middle" dominant-baseline="central" fill="#993C1D">192.168.1.10</text>
+
+<rect x="210" y="50" width="440" height="310" rx="16" fill="none" stroke="#878787" stroke-width="0.5" stroke-dasharray="6 4"/>
+<text class="ts" x="224" y="70">Docker host</text>
+
+<rect class="purple" x="230" y="120" width="180" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="320" y="142" text-anchor="middle" dominant-baseline="central" fill="#3C3489">ModSecurity CRS</text>
+<text class="ts" x="320" y="162" text-anchor="middle" dominant-baseline="central" fill="#534AB7">4.25.2 / nginx-alpine</text>
+<text class="ts" x="320" y="178" text-anchor="middle" dominant-baseline="central" fill="#534AB7">Port 80 exposed</text>
+
+<rect x="420" y="90" width="210" height="250" rx="12" fill="none" stroke="#b3b3b3" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="ts" x="434" y="108">Internal network</text>
+
+<rect class="teal" x="440" y="120" width="170" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="525" y="140" text-anchor="middle" dominant-baseline="central" fill="#085041">nginx proxy</text>
+<text class="ts" x="525" y="158" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">Reverse proxy</text>
+
+<rect class="teal" x="440" y="230" width="170" height="72" rx="8" stroke-width="0.5"/>
+<text class="th" x="525" y="252" text-anchor="middle" dominant-baseline="central" fill="#085041">Next.js 16.0.6</text>
+<text class="ts" x="525" y="270" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">node:20-slim</text>
+<text class="ts" x="525" y="286" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">Port 3000 internal</text>
+
+<line x1="160" y1="156" x2="238" y2="156" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="195" y="148" text-anchor="middle">:80</text>
+
+<line x1="410" y1="156" x2="438" y2="148" class="arr" marker-end="url(#arrow)"/>
+
+<line x1="525" y1="176" x2="525" y2="228" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="545" y="206" dominant-baseline="central">:3000</text>
+
+<line x1="160" y1="266" x2="430" y2="266" stroke="#A32D2D" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="ts" x="290" y="258" text-anchor="middle" fill="#A32D2D">No direct access from host</text>
+
+</svg>

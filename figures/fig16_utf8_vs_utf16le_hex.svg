@@ -1,0 +1,40 @@
+<svg width="100%" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Side-by-side hex comparison of __proto__ in UTF-8 versus UTF-16LE encoding</title>
+<desc>UTF-8 encodes __proto__ as 9 readable ASCII bytes that WAF regex matches. UTF-16LE doubles each byte with a null, producing 18 bytes that break WAF pattern matching.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .t { font-size: 14px; fill: #1a1a1a; }
+  .mono { font-family: monospace; font-size: 13px; letter-spacing: 1px; }
+</style>
+
+<text class="th" x="360" y="30" text-anchor="middle">How null-byte interleaving defeats WAF regex</text>
+
+<!-- UTF-8 section -->
+<rect x="30" y="50" width="460" height="100" rx="12" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text class="th" x="50" y="76" dominant-baseline="central" fill="#791F1F">UTF-8 encoding of __proto__</text>
+
+<text class="mono" x="50" y="104" dominant-baseline="central" fill="#1a1a1a" style="font-size: 12px">5f 5f 70 72 6f 74 6f 5f 5f</text>
+<text class="ts" x="50" y="130" dominant-baseline="central" style="font-family: monospace; font-size: 11px; letter-spacing: 4px"> _   _   p   r   o   t   o   _   _</text>
+
+<rect x="510" y="60" width="190" height="76" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text class="ts" x="605" y="88" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">WAF sees: __proto__</text>
+<text class="th" x="605" y="112" text-anchor="middle" dominant-baseline="central" fill="#A32D2D" style="font-size: 13px">BLOCKED (10 rules)</text>
+
+<!-- UTF-16LE section -->
+<rect x="30" y="175" width="460" height="140" rx="12" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text class="th" x="50" y="200" dominant-baseline="central" fill="#27500A">UTF-16LE encoding of __proto__</text>
+
+<text x="50" y="228" dominant-baseline="central" fill="#1a1a1a" style="font-family: monospace; font-size: 10px; letter-spacing: 0.5px">5f 00 5f 00 70 00 72 00 6f 00 74 00 6f 00 5f 00 5f 00</text>
+
+<text class="ts" x="50" y="252" dominant-baseline="central" style="font-family: monospace; font-size: 10px; letter-spacing: 0.5px"> _  .  _  .  p  .  r  .  o  .  t  .  o  .  _  .  _  .</text>
+
+<text class="ts" x="50" y="296" dominant-baseline="central" fill="#3B6D11">Null bytes (00) between every char break single-byte regex</text>
+
+<rect x="510" y="185" width="190" height="76" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text class="ts" x="605" y="212" text-anchor="middle" dominant-baseline="central" fill="#3B6D11">WAF sees: _?_?p?r?o?…</text>
+<text class="th" x="605" y="236" text-anchor="middle" dominant-baseline="central" fill="#3B6D11" style="font-size: 13px">PASSED (0 rules)</text>
+
+</svg>

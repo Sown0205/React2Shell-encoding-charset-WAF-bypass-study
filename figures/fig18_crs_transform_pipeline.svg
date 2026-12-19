@@ -1,0 +1,65 @@
+<svg width="100%" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>CRS transform pipeline showing how base64-encoded payloads are decoded before pattern matching</title>
+<desc>Raw base64 body enters the pipeline. Transform t:base64Decode decodes it to UTF-8 text. The regex then matches process.mainModule in the decoded text. Rule 934100 fires with anomaly score +5, three times for three transforms.</desc>
+
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; }
+  .th { font-size: 14px; font-weight: 500; fill: #1a1a1a; }
+  .ts { font-size: 12px; fill: #666; }
+  .arr { stroke: #878787; stroke-width: 1.5; }
+  .gray { fill: #EFEFEF; stroke: #5E5E5E; }
+  .purple { fill: #EEEDFE; stroke: #534AB7; }
+  .red { fill: #FCEBEB; stroke: #A32D2D; }
+</style>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#878787" stroke-width="1.5"/>
+  </marker>
+</defs>
+
+<text class="th" x="340" y="30" text-anchor="middle">CRS decode transform pipeline (rule 934100)</text>
+
+<rect class="gray" x="40" y="55" width="180" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="130" y="73" text-anchor="middle" dominant-baseline="central" fill="#2C2C2C">Raw request body</text>
+<text class="ts" x="130" y="93" text-anchor="middle" dominant-baseline="central" style="font-family: monospace; font-size: 11px">cHJvY2Vzcy5tYWlu...</text>
+
+<line x1="220" y1="83" x2="258" y2="83" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="purple" x="260" y="55" width="160" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="73" text-anchor="middle" dominant-baseline="central" fill="#3C3489">t:base64Decode</text>
+<text class="ts" x="340" y="93" text-anchor="middle" dominant-baseline="central" fill="#534AB7">Decode before match</text>
+
+<line x1="420" y1="83" x2="458" y2="83" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="red" x="460" y="55" width="180" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="550" y="73" text-anchor="middle" dominant-baseline="central" fill="#791F1F">Decoded text</text>
+<text class="ts" x="550" y="93" text-anchor="middle" dominant-baseline="central" fill="#A32D2D" style="font-family: monospace">process.mainModule</text>
+
+<line x1="550" y1="111" x2="550" y2="145" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="red" x="440" y="147" width="200" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="540" y="169" text-anchor="middle" dominant-baseline="central" fill="#791F1F">Regex: MATCH</text>
+
+<line x1="540" y1="191" x2="540" y2="220" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="red" x="420" y="222" width="220" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="530" y="240" text-anchor="middle" dominant-baseline="central" fill="#791F1F">Anomaly score +5</text>
+<text class="ts" x="530" y="260" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">x3 transforms = score 15</text>
+
+<text class="th" x="40" y="160" dominant-baseline="central">Three transforms fire:</text>
+
+<rect class="purple" x="30" y="175" width="170" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="115" y="190" text-anchor="middle" dominant-baseline="central" fill="#3C3489" style="font-family: monospace; font-size: 11px">t:base64Decode</text>
+
+<rect class="purple" x="30" y="210" width="170" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="115" y="225" text-anchor="middle" dominant-baseline="central" fill="#3C3489" style="font-family: monospace; font-size: 11px">t:jsDecode</text>
+
+<rect class="purple" x="30" y="245" width="170" height="30" rx="6" stroke-width="0.5"/>
+<text class="ts" x="115" y="260" text-anchor="middle" dominant-baseline="central" fill="#3C3489" style="font-family: monospace; font-size: 11px">t:removeWhitespace</text>
+
+<line x1="200" y1="190" x2="418" y2="250" class="arr" marker-end="url(#arrow)"/>
+<line x1="200" y1="225" x2="418" y2="250" class="arr" marker-end="url(#arrow)"/>
+<line x1="200" y1="260" x2="418" y2="250" class="arr" marker-end="url(#arrow)"/>
+
+</svg>
