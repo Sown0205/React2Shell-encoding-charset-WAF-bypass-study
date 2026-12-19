@@ -28,7 +28,8 @@ No prior work has: (a) tested multiple character encodings systematically agains
 3. An analysis of two independent CRS defense layers — charset-specific rules and decode transforms — that are absent from major cloud WAFs.
 4. Partial-failure analysis explaining why UTF-16BE and Base64 bypass the WAF but fail to produce correct RCE output.
 
-![Fig. 1. Attack overview: UTF-8 payload blocked by WAF (10 rules, anomaly score 50) versus UTF-16LE payload bypassing WAF (0 rules, score 0) achieving RCE.](figures/fig01_attack_overview.svg)
+![Fig. 1.](figures/fig01_attack_overview.svg)
+*Fig. 1. UTF-8 payload blocked by WAF (score 50) vs. UTF-16LE bypassing WAF (score 0) to achieve RCE.*
 
 The remainder of this paper is organized as follows. Section II provides background on the React2Shell vulnerability, the Busboy parser, and WAF architecture. Section III describes our threat model and lab setup. Section IV details the methodology. Section V presents results. Section VI analyzes CRS defense-in-depth. Section VII discusses findings in context of prior work. Section VIII presents mitigations. Section IX concludes.
 
@@ -50,7 +51,8 @@ Command output is exfiltrated through the Flight error digest mechanism. The inj
 
 The attack vector is a single HTTP POST request with a `Next-Action` header and a `multipart/form-data` body. No Server Actions need to be defined in the application — the vulnerable `decodeReply()` path is always reachable through the App Router. The vulnerability was fixed in Next.js 16.0.7, 15.1.2, and 14.2.18, and in React 19.2.3.
 
-![Fig. 2. React Flight deserialization chain: from HTTP POST through Busboy charset decode, decodeReply(), the missing hasOwnProperty check in getOutlinedModel(), prototype pollution leading to execSync(), and output exfiltration via NEXT_REDIRECT error digest.](figures/fig02_flight_deser_chain.svg)
+![Fig. 2.](figures/fig02_flight_deser_chain.svg)
+*Fig. 2. React Flight deserialization chain: HTTP POST through Busboy decode, prototype pollution via missing hasOwnProperty check, to RCE via execSync().*
 
 ### B. Busboy Multipart Parser
 
@@ -115,11 +117,14 @@ Our lab consists of three Docker containers on an internal network, as shown in 
 
 An attacker machine (Kali Linux) connects to the WAF on port 80. All traffic to the Next.js application must traverse the WAF, which is the standard deployment pattern for WAF-protected web applications.
 
-![Fig. 4. Lab network topology: attacker connects to the WAF on port 80; the WAF forwards to an nginx reverse proxy on an internal Docker network; nginx proxies to Next.js 16.0.6 on port 3000, which is not exposed to the host.](figures/fig04_lab_topology.svg)
+![Fig. 4.](figures/fig04_lab_topology.svg)
+*Fig. 4. Lab network topology: attacker to WAF (port 80) to nginx reverse proxy to Next.js 16.0.6 (internal only).*
 
-![Fig. 5. Docker Compose configuration defining the three-container lab stack with WAF, reverse proxy, and vulnerable Next.js application.](figures/fig05-docker-compose-config.png)
+![Fig. 5.](figures/fig05-docker-compose-config.png)
+*Fig. 5. Docker Compose configuration for the three-container lab stack.*
 
-![Fig. 6. Docker containers running: all three services (WAF, proxy, Next.js) active and healthy.](figures/fig6-docker-ps-output.png)
+![Fig. 6.](figures/fig6-docker-ps-output.png)
+*Fig. 6. All three containers running and healthy.*
 
 ### C. WAF Configuration Variants
 
@@ -135,7 +140,8 @@ We test two WAF configurations to compare CRS (representing on-premises/full-fea
 
 This is the *minimal delta* that makes CRS behavior match AWS WAF on the charset-encoding bypass vector. All other CRS rules, including content-matching rules with decode transforms, remain active.
 
-![Fig. 7. CRS rule exclusion configuration simulating AWS WAF: three charset-specific rules disabled via ctl:ruleRemoveById.](figures/fig7-crs-rule-exclusion-config.png)
+![Fig. 7.](figures/fig7-crs-rule-exclusion-config.png)
+*Fig. 7. CRS rule exclusions simulating AWS WAF: rules 920480, 920270, 922110 disabled.*
 
 ### D. Ethical Considerations
 
@@ -162,7 +168,8 @@ We selected 8 character encodings to cover all Busboy decode paths identified in
 
 The selection rationale covers three dimensions: (1) all four explicit Busboy decode paths, (2) the TextDecoder fallback with both multi-byte (UTF-16BE) and CJK encodings, and (3) a mix of encodings that do and do not transform ASCII bytes into multi-byte sequences.
 
-![Fig. 8. Hex comparison of `__proto__` across all 8 encodings, showing byte-level representation differences.](figures/fig8-hex-comparisons.png)
+![Fig. 8.](figures/fig8-hex-comparisons.png)
+*Fig. 8. Hex dump of `__proto__` across all 8 encodings.*
 
 ### B. Test Procedure
 
@@ -175,7 +182,8 @@ For each encoding, we perform the following steps:
 5. **Test multiple commands** (`id`, `whoami`, `echo hello`, `hostname`, `pwd`) to detect static or cached responses that might indicate partial prototype pollution without successful command execution.
 6. **Record hex dumps** of the encoded `__proto__` string in each encoding for byte-level analysis.
 
-![Fig. 9. Test script structure: key sections of test_charsets.py showing the encoding dispatch, multipart body construction, and result collection loop.](figures/fig09.png)
+![Fig. 9.](figures/fig09.png)
+*Fig. 9. Test script structure: encoding dispatch, payload construction, and result collection.*
 
 ### C. Metrics
 
@@ -204,9 +212,11 @@ Table III presents the core result of our study: the encoding matrix showing WAF
 
 **Table III.** Encoding test matrix. Only UTF-16LE achieves full-chain exploitation. Base64 "Partial" means prototype pollution fires (HTTP 500 + Flight error) but all commands return a static digest. UTF-16BE similarly fires prototype pollution but commands return a different static digest.
 
-![Fig. 10. Full 8-encoding test results: terminal output of test_charsets.py showing WAF bypass and RCE status for all encodings.](figures/fig10.png)
+![Fig. 10.](figures/fig10.png)
+*Fig. 10. Full 8-encoding test run output showing WAF bypass and RCE status per encoding.*
 
-![Fig. 11. Results heatmap: 8 encodings evaluated across Busboy decode path, WAF bypass, application-layer RCE, and full-chain success.](figures/fig11_encoding_results_heatmap.svg)
+![Fig. 11.](figures/fig11_encoding_results_heatmap.svg)
+*Fig. 11. Results heatmap: WAF bypass, app RCE, and full-chain outcome for all 8 encodings.*
 
 ### B. UTF-8 Baseline
 
@@ -222,9 +232,11 @@ When the React2Shell payload is sent in plain UTF-8, the WAF triggers 10 CRS rul
 
 The breadth of rule coverage reflects the payload's complexity: it contains Unix shell metacharacters, JavaScript function calls, prototype pollution patterns, and string patterns that superficially resemble SQL injection.
 
-![Fig. 12. WAF audit log for UTF-8 payload: all 10 CRS rules triggered with matched data and anomaly score of 50.](figures/fig12.png)
+![Fig. 12.](figures/fig12.png)
+*Fig. 12. WAF audit log for UTF-8: 10 rules triggered, anomaly score 50.*
 
-![Fig. 13. Anomaly score comparison across encodings. UTF-8 triggers 10 rules for a score of 50; Base64 triggers 3 transform-decoded rules for 15; charset-blocked encodings score 5 (the threshold); bypass encodings score 0.](figures/fig13_anomaly_score_chart.svg)
+![Fig. 13.](figures/fig13_anomaly_score_chart.svg)
+*Fig. 13. CRS anomaly scores by encoding. Blocking threshold = 5.*
 
 ### C. UTF-16LE: Full Bypass and RCE
 
@@ -238,11 +250,14 @@ uid=0(root) gid=0(root) groups=0(root)
 
 This result was consistent across all five test commands (`id`, `whoami`, `echo hello`, `hostname`, `pwd`), confirming that the full RCE chain is functional.
 
-![Fig. 14. UTF-16LE bypass: terminal output showing successful RCE with uid=0(root) after bypassing WAF with zero rules triggered.](figures/fig14.png)
+![Fig. 14.](figures/fig14.png)
+*Fig. 14. UTF-16LE bypass: RCE returns uid=0(root), zero WAF rules triggered.*
 
-![Fig. 15. WAF audit log for UTF-16LE payload: 0 rules triggered, anomaly score 0 — the payload passed through the WAF undetected.](figures/fig15.png)
+![Fig. 15.](figures/fig15.png)
+*Fig. 15. WAF audit log for UTF-16LE: 0 rules, anomaly score 0.*
 
-![Fig. 16. Side-by-side hex comparison of `__proto__` in UTF-8 versus UTF-16LE encoding, showing how null-byte interleaving defeats WAF single-byte regex matching.](figures/fig16_utf8_vs_utf16le_hex.svg)
+![Fig. 16.](figures/fig16_utf8_vs_utf16le_hex.svg)
+*Fig. 16. Hex comparison: UTF-8 vs. UTF-16LE encoding of `__proto__`, showing null-byte interleaving.*
 
 ### D. Base64: Caught by CRS Decode Transforms
 
@@ -258,11 +273,14 @@ This finding has two significant implications:
 
 Even when sent directly to the application (bypassing the WAF), the base64-encoded payload produces only a partial result: prototype pollution fires (HTTP 500 with a Flight error response), but all commands return the same static digest `48200437` regardless of the command sent. This indicates that the `base64Slice` decode path reconstructs the string differently enough that the JavaScript code in `_prefix` does not evaluate correctly.
 
-![Fig. 17. WAF audit log for Base64 payload: rule 934100 fires 3 times with t:base64Decode, t:jsDecode, and t:removeWhitespace transforms, each detecting process.mainModule in the decoded content.](figures/fig17.png)
+![Fig. 17.](figures/fig17.png)
+*Fig. 17. WAF log for Base64: rule 934100 fires 3x via decode transforms.*
 
-![Fig. 18. CRS transform pipeline for base64-encoded payloads: the raw base64 body is decoded by t:base64Decode, t:jsDecode, and t:removeWhitespace transforms before regex matching, enabling detection of `process.mainModule` in the decoded content.](figures/fig18_crs_transform_pipeline.svg)
+![Fig. 18.](figures/fig18_crs_transform_pipeline.svg)
+*Fig. 18. CRS transform pipeline: base64 body decoded before regex matching detects `process.mainModule`.*
 
-![Fig. 19. Base64 direct-to-app test: all commands return static digest 48200437, confirming prototype pollution fires but command execution fails.](figures/fig19.png)
+![Fig. 19.](figures/fig19.png)
+*Fig. 19. Base64 direct-to-app: all commands return static digest 48200437.*
 
 ### E. UTF-16BE: WAF Bypass but Broken RCE
 
@@ -274,9 +292,11 @@ The failure occurs despite the fact that Busboy's `TextDecoder` fallback success
 
 This is a *negative result that strengthens the paper*: the attack surface is narrower than it appears. An attacker who assumes that any null-byte-interleaving encoding will work — a reasonable assumption given that both UTF-16LE and UTF-16BE produce similarly transformed byte patterns — would find that only UTF-16LE succeeds.
 
-![Fig. 20. UTF-16BE investigation: side-by-side comparison showing UTF-16LE producing correct command output versus UTF-16BE returning static digest 3998666101 for all commands.](figures/fig20.png)
+![Fig. 20.](figures/fig20.png)
+*Fig. 20. UTF-16LE correct output vs. UTF-16BE static digest 3998666101.*
 
-![Fig. 21. Byte order comparison: the same character `_` (0x5F) encoded as UTF-16LE (`5F 00`, via ucs2Slice, RCE works) versus UTF-16BE (`00 5F`, via TextDecoder fallback, RCE fails).](figures/fig21_utf16le_vs_utf16be.svg)
+![Fig. 21.](figures/fig21_utf16le_vs_utf16be.svg)
+*Fig. 21. Byte order comparison: UTF-16LE (`5F 00`, ucs2Slice, RCE works) vs. UTF-16BE (`00 5F`, TextDecoder, RCE fails).*
 
 ### F. CJK Encodings: ASCII-Transparent, No Bypass
 
@@ -291,7 +311,8 @@ GB18030:     5f 5f 70 72 6f 74 6f 5f 5f  (9 bytes, identical)
 
 The WAF matches these payloads exactly as it would match UTF-8, triggering the same content-matching rules and blocking the request. This result is deterministic: any encoding that preserves ASCII as single bytes cannot bypass a WAF through content-encoding differentials, regardless of the WAF vendor.
 
-![Fig. 22. CJK encoding test results: Shift_JIS, ISO-2022-JP, and GB18030 all blocked by WAF (HTTP 403) because they preserve ASCII bytes identically to UTF-8.](figures/fig22.png)
+![Fig. 22.](figures/fig22.png)
+*Fig. 22. CJK encodings: all blocked (403) — ASCII bytes identical to UTF-8.*
 
 ### G. Bypass Classification Taxonomy
 
@@ -303,7 +324,8 @@ Based on our results, we classify character encodings into three bypass classes:
 
 **Class 3: ASCII-transparent.** Latin1, Shift_JIS, ISO-2022-JP, and GB18030 preserve ASCII bytes as single-byte values. These encodings are inherently incompatible with content-encoding bypass because the WAF sees the same bytes regardless of the declared charset. This class is not viable for bypass against *any* WAF vendor.
 
-![Fig. 23. Bypass classification taxonomy: three encoding classes with their WAF bypass and RCE outcomes. Only Class 1 null-byte interleaving with explicit Busboy support (UTF-16LE) achieves full-chain exploitation.](figures/fig23_bypass_classification.svg)
+![Fig. 23.](figures/fig23_bypass_classification.svg)
+*Fig. 23. Bypass classification: three encoding classes and their outcomes.*
 
 ## VI. CRS Defense-in-Depth Analysis
 
@@ -327,7 +349,8 @@ These transforms are applied to rules such as 934100 (Node.js injection) and 934
 
 **Key insight.** With both layers active (full CRS), *all 8 encodings are blocked*. Layer 1 catches UTF-16LE/UTF-16BE via null bytes and charset validation. Layer 2 catches base64 via decode transforms. ASCII-transparent encodings (UTF-8, Latin1, CJK) are caught by the content-matching rules themselves, without needing either layer.
 
-![Fig. 24. Two-layer CRS defense model: Layer 1 (charset-specific rules 920480, 920270, 922110) and Layer 2 (decode transforms t:base64Decode, t:jsDecode, t:removeWhitespace) together block all 8 encodings. AWS WAF lacks both layers.](figures/fig24_two_layer_crs_defense.svg)
+![Fig. 24.](figures/fig24_two_layer_crs_defense.svg)
+*Fig. 24. Two-layer CRS defense model. AWS WAF lacks both layers.*
 
 ### B. Cloud WAF Gap
 
@@ -381,7 +404,8 @@ Table V positions our work relative to WAFFLED [1] and Hacktron [2].
 
 WAFFLED and our work are complementary: WAFFLED maps the structural bypass surface while we map the content-encoding bypass surface. Together, they provide a more complete picture of WAF evasion techniques than either alone.
 
-![Fig. 26. Research positioning: WAFFLED covers structural mutations at systematic scale, Hacktron covers content-encoding at single-encoding scale, and this work covers content-encoding at systematic scale with 8 encodings, CRS analysis, and partial failure explanations.](figures/fig26_prior_work_positioning.svg)
+![Fig. 26.](figures/fig26_prior_work_positioning.svg)
+*Fig. 26. Research positioning: structural vs. content-encoding bypass, single vs. systematic scale.*
 
 ### B. Why UTF-16LE Is Special
 

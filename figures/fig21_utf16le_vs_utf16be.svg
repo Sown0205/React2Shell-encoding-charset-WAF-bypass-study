@@ -1,4 +1,5 @@
 <svg width="100%" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="680" height="320" fill="#ffffff" rx="4"/>
 <title>UTF-16LE vs UTF-16BE byte order comparison for the underscore character</title>
 <desc>UTF-16LE stores character byte first then null (5F 00), decoded by Busboy native ucs2Slice for successful RCE. UTF-16BE stores null first then character byte (00 5F), decoded by TextDecoder fallback which breaks the RCE chain.</desc>
 

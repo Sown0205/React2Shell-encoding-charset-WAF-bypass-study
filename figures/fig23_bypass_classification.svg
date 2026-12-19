@@ -1,4 +1,5 @@
 <svg width="100%" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="720" height="340" fill="#ffffff" rx="4"/>
 <title>Three-class bypass taxonomy based on encoding behavior</title>
 <desc>Class 1 null-byte interleaving includes UTF-16LE (full chain) and UTF-16BE (WAF bypass only). Class 2 content transformation is Base64, caught by CRS decode transforms. Class 3 ASCII-transparent includes Latin1 and CJK encodings, all blocked.</desc>
 

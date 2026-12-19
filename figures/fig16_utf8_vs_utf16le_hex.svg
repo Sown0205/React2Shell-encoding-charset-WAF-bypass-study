@@ -1,4 +1,5 @@
 <svg width="100%" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="720" height="340" fill="#ffffff" rx="4"/>
 <title>Side-by-side hex comparison of __proto__ in UTF-8 versus UTF-16LE encoding</title>
 <desc>UTF-8 encodes __proto__ as 9 readable ASCII bytes that WAF regex matches. UTF-16LE doubles each byte with a null, producing 18 bytes that break WAF pattern matching.</desc>
 

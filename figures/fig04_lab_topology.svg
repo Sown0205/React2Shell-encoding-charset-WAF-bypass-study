@@ -1,4 +1,5 @@
 <svg width="100%" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="720" height="380" fill="#ffffff" rx="4"/>
 <title>Lab network topology showing Kali attacker, Docker host with WAF and Next.js containers</title>
 <desc>Kali VM connects to Docker host port 80. Inside Docker, ModSecurity CRS WAF forwards to Next.js on an internal-only network. Port 3000 is not exposed to the host.</desc>
 

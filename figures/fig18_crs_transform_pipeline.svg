@@ -1,4 +1,5 @@
 <svg width="100%" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="680" height="300" fill="#ffffff" rx="4"/>
 <title>CRS transform pipeline showing how base64-encoded payloads are decoded before pattern matching</title>
 <desc>Raw base64 body enters the pipeline. Transform t:base64Decode decodes it to UTF-8 text. The regex then matches process.mainModule in the decoded text. Rule 934100 fires with anomaly score +5, three times for three transforms.</desc>
 

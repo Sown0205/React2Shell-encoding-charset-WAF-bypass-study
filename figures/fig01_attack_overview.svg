@@ -1,4 +1,5 @@
 <svg width="100%" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="720" height="340" fill="#ffffff" rx="4"/>
 <title>Attack overview: UTF-8 payload blocked by WAF vs UTF-16LE payload bypassing WAF to achieve RCE</title>
 <desc>Two parallel paths from attacker to target. The UTF-8 path is blocked at the WAF. The UTF-16LE path passes through the WAF and reaches the vulnerable Next.js application, achieving remote code execution.</desc>
 

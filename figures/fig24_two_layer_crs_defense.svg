@@ -1,4 +1,5 @@
 <svg width="100%" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img">
+<rect width="720" height="420" fill="#ffffff" rx="4"/>
 <title>Two-layer CRS defense model versus AWS WAF gap</title>
 <desc>ModSecurity CRS has two defense layers: Layer 1 charset-specific rules block non-UTF-8 charsets, Layer 2 decode transforms catch encoded payloads. AWS WAF lacks both layers, leaving a gap that UTF-16LE exploits.</desc>
 
